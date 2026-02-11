@@ -1,0 +1,173 @@
+/* navbar.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5% 15px 5%;     /* 5% de chaque côté → responsive */
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+}
+.top-bar {
+  height: 20px;               /* très fin : 3px–6px selon le goût */
+  background-color: #222243; /* violet foncé classique – indigo profond */
+   width: 100%;
+  display:flex;
+  
+  
+}
+.local{margin-left: 80px;
+    opacity: 0.4;}
+.localis{
+    white-space: nowrap;
+    color:white;
+    opacity:0.4;}
+.top-bar .numero{
+    white-space: nowrap;
+    color:white;
+    opacity:0.4;
+    
+}
+.phone{
+  width:18px;
+  margin-left:20px;
+  opacity:0.4;
+  
+}
+/* Logo */
+.logo {
+  width: 75 
+  px;            
+  height: auto;
+  cursor: pointer;
+}
+
+/* Menu */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 35px;              /* espace entre les items */
+}
+
+.navbar-menu li {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.navbar-menu li:hover {
+  color: #845BFF;         
+}
+
+ 
+.navbar-menu li::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #845BFF;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+ 
+
+.navbar-menu li:hover::after {
+  width: 60%;
+}
+
+ 
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-right img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.navbar-right img:hover {
+  transform: scale(1.15);
+}
+
+/* Le conteneur de l'icône panier (si tu veux garder la div) */
+.navbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Bouton Sign In */
+.navbar-right button {
+  padding: 10px 24px;
+  background-color: #845BFF;     /* couleur vive type tomate/tomato */
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar-right button:hover {
+  background-color: #845BFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
+}
+
+/* ------------------ Responsive ------------------ */
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 6%;
+  }
+  
+  .navbar-menu {
+    gap: 25px;
+  }
+  
+  .logo {
+    width: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 5%;
+  }
+  
+  .navbar-menu {
+    display: none;               /* → tu peux ajouter un menu burger plus tard */
+  }
+  
+  .navbar-right {
+    gap: 20px;
+  }
+  
+  .navbar-right button {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+}
